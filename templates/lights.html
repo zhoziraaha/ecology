@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+  >
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <link rel="stylesheet" href="../static/css/style.css">
+  <title>Расчет энергоэффективности умного дома</title>
+</head>
+<body>
+  <header class="header">
+    <div class="header__text">
+      <h1>Расчитай энергоэффективность своего дома!</h1>
+      <p>Реши проблему излишнего электропотребления самостоятельно!</p>
+    </div>
+  </header>
+  <main>
+    {% block content %}
+    <h2 class="main__title">Выбери освещение:</h2>
+    <ul class="list" id="list">
+      <li class="list__item">
+        <a href={{size + "/3" }}>
+          <img class="item__img" src="../static/img/light.svg" alt="light">
+          <span>2-4 лампочки</span></a>
+      </li>
+      <!--Задание №2 -->
+      <li class="list__item">
+        <a href="{{size + "/7"}}"> 
+          <img class="item__img" src="../static/img/light.svg" alt="light">
+          <span>4-6 лампочек</span></a>
+      </li>
+      <li class="list__item">
+        <a href="{{size + "/10"}}">
+          <img class="item__img" src="../static/img/light.svg" alt="light">
+          <span>8 и более</span></a>
+      </li>
+      <li class="list__item">
+        <a href="{{size + "/2"}}"> 
+          <img class="item__img" src="data:image/jpeg;base64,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" alt="light">
+          <span>Наша экологичная сборка!</span></a>
+      </li>
+    </ul>
+    {% endblock %}
+  </main>
+  <footer>
+
+  </footer>
+</body>
+</html>
